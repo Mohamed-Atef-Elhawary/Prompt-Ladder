@@ -1,0 +1,63 @@
+<div class="login-container">
+  <div class="login-card">
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Please enter your details to sign in</p>
+
+    @if (errorMessage) {
+      <div class="error-banner">
+        {{ errorMessage }}
+      </div>
+    }
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <!-- Email Field -->
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="you@example.com"
+          [class.error]="loginForm.get('email')?.touched && loginForm.get('email')?.invalid"
+        />
+        @if (loginForm.get('email')?.touched && loginForm.get('email')?.errors?.['required']) {
+          <small class="error-text">Email is required.</small>
+        }
+        @if (loginForm.get('email')?.touched && loginForm.get('email')?.errors?.['email']) {
+          <small class="error-text">Please enter a valid email address.</small>
+        }
+      </div>
+
+      <!-- Password Field -->
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="••••••••"
+          [class.error]="loginForm.get('password')?.touched && loginForm.get('password')?.invalid"
+        />
+        @if (
+          loginForm.get('password')?.touched && loginForm.get('password')?.errors?.['required']
+        ) {
+          <small class="error-text">Password is required.</small>
+        }
+        @if (
+          loginForm.get('password')?.touched && loginForm.get('password')?.errors?.['minlength']
+        ) {
+          <small class="error-text">Password must be at least 6 characters.</small>
+        }
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" [disabled]="isLoading">
+        @if (isLoading) {
+          <span>Signing in...</span>
+        } @else {
+          <span>Sign In</span>
+        }
+      </button>
+    </form>
+  </div>
+</div>
