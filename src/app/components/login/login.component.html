@@ -1,0 +1,66 @@
+<div class="min-h-screen bg-slate-950 px-4 py-16 text-slate-100 sm:px-6 lg:px-8">
+  <div
+    class="mx-auto flex max-w-6xl flex-col overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/80 shadow-2xl shadow-black/40 backdrop-blur md:flex-row"
+  >
+    <div
+      class="flex flex-1 flex-col justify-center bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950 p-8 sm:p-10 lg:p-14"
+    >
+      <p class="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-cyan-400">
+        Prompt Ladder
+      </p>
+      <h1 class="text-3xl font-semibold sm:text-4xl">Welcome back</h1>
+      <p class="mt-4 max-w-md text-base text-slate-400 sm:text-lg">
+        Sign in to continue your workflow with a polished, secure experience.
+      </p>
+    </div>
+
+    <div class="flex flex-1 items-center justify-center p-8 sm:p-10 lg:p-14">
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="w-full max-w-md space-y-6">
+        <div class="space-y-2">
+          <label for="email" class="text-sm font-medium text-slate-300">Email</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="you@example.com"
+            class="w-full rounded-2xl border border-slate-700 bg-slate-800/80 px-4 py-3 text-sm text-slate-100 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/30"
+          />
+          <div
+            class="min-h-5 text-sm text-rose-400"
+            *ngIf="email?.invalid && (email?.dirty || email?.touched)"
+          >
+            <span *ngIf="email?.errors?.['required']">the email is required</span>
+            <span *ngIf="email?.errors?.['pattern']">the email is formated incorrectly</span>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label for="password" class="text-sm font-medium text-slate-300">Password</label>
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            placeholder="Enter your password"
+            class="w-full rounded-2xl border border-slate-700 bg-slate-800/80 px-4 py-3 text-sm text-slate-100 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/30"
+          />
+          <div
+            class="min-h-5 text-sm text-rose-400"
+            *ngIf="password?.invalid && (password?.dirty || password?.touched)"
+          >
+            <span *ngIf="password?.errors?.['required']">the password is required</span>
+            <span *ngIf="password?.errors?.['minlength'] || password?.errors?.['maxlength']"
+              >the password formatted incorrectly</span
+            >
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full rounded-2xl bg-cyan-500 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400"
+        >
+          Sign in
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
