@@ -1,0 +1,140 @@
+<div
+  class="flex min-h-screen items-center justify-center bg-linear-to-br from-slate-900 via-indigo-950 to-slate-900 px-4 py-12"
+>
+  <div class="w-full max-w-md">
+    <div class="mb-8 text-center">
+      <div
+        class="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-indigo-500/20 ring-1 ring-indigo-400/30"
+      >
+        <svg
+          class="size-7 text-indigo-300"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"
+          />
+        </svg>
+      </div>
+      <h1 class="text-3xl font-bold tracking-tight text-white">Welcome back</h1>
+      <p class="mt-2 text-sm text-slate-400">Sign in to continue to Prompt Ladder</p>
+    </div>
+
+    <div
+      class="rounded-2xl border border-white/10 bg-white/5 p-8 shadow-2xl shadow-black/40 backdrop-blur-sm"
+    >
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-5" novalidate>
+        <div>
+          <label for="email" class="mb-1.5 block text-sm font-medium text-slate-200">
+            Email address
+          </label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+            class="w-full rounded-lg border border-white/10 bg-slate-900/60 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/30"
+            [class.border-red-400]="
+              loginForm.controls.email.touched && loginForm.controls.email.invalid
+            "
+          />
+          @if (loginForm.controls.email.touched && loginForm.controls.email.hasError('required')) {
+            <p class="mt-1.5 text-xs text-red-400">Email is required.</p>
+          }
+          @if (loginForm.controls.email.touched && loginForm.controls.email.hasError('email')) {
+            <p class="mt-1.5 text-xs text-red-400">Enter a valid email address.</p>
+          }
+        </div>
+
+        <div>
+          <label for="password" class="mb-1.5 block text-sm font-medium text-slate-200">
+            Password
+          </label>
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            autocomplete="current-password"
+            placeholder="••••••••"
+            class="w-full rounded-lg border border-white/10 bg-slate-900/60 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/30"
+            [class.border-red-400]="
+              loginForm.controls.password.touched && loginForm.controls.password.invalid
+            "
+          />
+          @if (
+            loginForm.controls.password.touched && loginForm.controls.password.hasError('required')
+          ) {
+            <p class="mt-1.5 text-xs text-red-400">Password is required.</p>
+          }
+          @if (
+            loginForm.controls.password.touched && loginForm.controls.password.hasError('minlength')
+          ) {
+            <p class="mt-1.5 text-xs text-red-400">Password must be at least 8 characters.</p>
+          }
+        </div>
+
+        <div class="flex items-center justify-between">
+          <label class="flex cursor-pointer items-center gap-2">
+            <input
+              type="checkbox"
+              formControlName="rememberMe"
+              class="size-4 rounded border-white/20 bg-slate-900/60 text-indigo-500 focus:ring-indigo-400/30"
+            />
+            <span class="text-sm text-slate-300">Remember me</span>
+          </label>
+          <a
+            href="#"
+            class="text-sm font-medium text-indigo-300 transition hover:text-indigo-200"
+          >
+            Forgot password?
+          </a>
+        </div>
+
+        <button
+          type="submit"
+          [disabled]="isSubmitting"
+          class="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:bg-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-400/50 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          @if (isSubmitting) {
+            <svg
+              class="size-4 animate-spin"
+              fill="none"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <circle
+                class="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                stroke-width="4"
+              />
+              <path
+                class="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 0 1 8-8V0C5.373 0 0 5.373 0 12h4z"
+              />
+            </svg>
+            Signing in...
+          } @else {
+            Sign in
+          }
+        </button>
+      </form>
+
+      <p class="mt-6 text-center text-sm text-slate-400">
+        Don't have an account?
+        <a href="#" class="font-medium text-indigo-300 transition hover:text-indigo-200">
+          Create one
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
